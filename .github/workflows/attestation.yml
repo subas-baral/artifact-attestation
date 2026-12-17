@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Create artifact
         run: |
-          echo "My First Application" > app.txt
+          echo "My First Application" > chintu.txt
 
       - name: Generate attestation
         uses: actions/attest@v4
