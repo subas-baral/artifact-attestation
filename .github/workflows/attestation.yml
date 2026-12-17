@@ -1,12 +1,13 @@
 
-name: Simple Attestation
+
+name: Simple SBOM Attestation
 
 on:
   push:
 
 permissions:
   id-token: write
-  contents: read
+  contents: write
   attestations: write
 
 jobs:
@@ -14,18 +15,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Create artifact
-        run: |
-          echo "My First Application" > chintu.txt
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - name: Generate attestation
+      - name: Create artifact
+        run: echo "My First Application" > ok.txt
+
+      - name: Generate SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: sbom.spdx.json
+          upload-artifact: false
+
+      - name: Generate SBOM attestation
         uses: actions/attest@v4
         with:
-          subject-path: chintu.txt
+          subject-path: ok.txt
+          sbom-path: sbom.spdx.json
 
-      - name: Upload artifact
+      - name: Upload files
         uses: actions/upload-artifact@v4
         with:
-          name: my-artifact
-          path: chintu.txt
+          name: my-sbom-artifact
+          path: |
+            ok.txt
+            sbom.spdx.json
 
