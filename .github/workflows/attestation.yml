@@ -1,0 +1,33 @@
+name: Artifact Attestation Demo
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+  attestations: write
+
+jobs:
+  build-and-attest:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout Repository
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      # Step 2: Build Sample Artifact
+      - name: Build artifact
+        run: |
+          mkdir -p dist
+          cp hello.txt dist/hello.txt
+
+      # Step 3: Generate Attestation
+      - name: Generate artifact attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/hello.txt
