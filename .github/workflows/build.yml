@@ -45,8 +45,8 @@ jobs:
       - name: Generate SBOM attestation
         uses: actions/attest@v4
         with:
-        subject-path: target/*.jar
-        sbom-path: sbom.spdx.json
+          subject-path: target/*.jar
+          sbom-path: sbom.spdx.json
 
       - name: Generate artifact attestation
         uses: actions/attest@v4
